@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fire Pizza — Hot Pizza Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    // Simple pizza menu filtering (vanilla JS)
+    document.addEventListener("DOMContentLoaded", function () {
+      const filterBtns = document.querySelectorAll('.menu__filter-btn');
+      const pizzas = document.querySelectorAll('.pizza-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const type = this.dataset.type;
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          pizzas.forEach(card => {
+            if (type === 'all' || card.dataset.type === type) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__container">
+      <div class="logo">
+        <span class="logo__icon">🍕</span>
+        <span class="logo__text">Fire Pizza</span>
+      </div>
+      <nav class="nav">
+        <a href="#menu" class="nav__link">Menu</a>
+        <a href="#delivery" class="nav__link">Delivery</a>
+        <a href="#contacts" class="nav__link">Contacts</a>
+        <a href="#order" class="btn btn--nav">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero__container">
+      <div class="hero__content">
+        <h1 class="hero__title">Hot Pizza<br>Delivered in 30 Minutes</h1>
+        <p class="hero__subtitle">Delicious pizza from a wood-fired oven — fast, fresh, and with love!</p>
+        <a href="#order" class="btn btn--primary hero__cta">Order Now</a>
+      </div>
+      <div class="hero__image">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Fire Pizza" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu" id="menu">
+    <div class="container menu__container">
+      <h2 class="section-title">Our Menu</h2>
+      <div class="menu__filters">
+        <button class="menu__filter-btn active" data-type="all">All</button>
+        <button class="menu__filter-btn" data-type="meat">Meat</button>
+        <button class="menu__filter-btn" data-type="vegan">Vegetarian</button>
+        <button class="menu__filter-btn" data-type="spicy">Spicy</button>
+        <button class="menu__filter-btn" data-type="cheese">Cheese</button>
+      </div>
+      <div class="menu__grid">
+        <!-- Meat -->
+        <div class="pizza-card" data-type="meat">
+          <img src="./img/picca_myasnaya-387507.jpg" alt="Meat Pizza" />
+          <h3 class="pizza-card__title">Meat Pizza</h3>
+          <p class="pizza-card__desc">Juicy pizza with beef, ham, chicken, and mozzarella cheese.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$13.99</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Vegan -->
+        <div class="pizza-card" data-type="vegan">
+          <img src="./img/1bac340c99632765ce557aec8a1d39b3.jpg" alt="Vegetarian Pizza" />
+          <h3 class="pizza-card__title">Vegetarian</h3>
+          <p class="pizza-card__desc">A mix of fresh vegetables, tomato sauce, olives, oregano, cheese.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$12.99</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Spicy -->
+        <div class="pizza-card" data-type="spicy">
+          <img src="./img/938da51e2ba2f0e71a277a0b3642ff36.jpg" alt="Spicy Pepperoni" />
+          <h3 class="pizza-card__title">Spicy Pepperoni</h3>
+          <p class="pizza-card__desc">Spicy salami, hot peppers, mozzarella, and tomato sauce.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$13.49</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Cheese -->
+        <div class="pizza-card" data-type="cheese">
+          <img src="./img/gIZUntw7Oh6fF8zP9aN6.webp" alt="Four Cheese" />
+          <h3 class="pizza-card__title">Four Cheese</h3>
+          <p class="pizza-card__desc">Mozzarella, Dorblu, Parmesan, and Cheddar on thin crust.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$14.99</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Meat -->
+        <div class="pizza-card" data-type="meat">
+          <img src="./img/p_O.jpg" alt="Barbecue" />
+          <h3 class="pizza-card__title">Barbecue</h3>
+          <p class="pizza-card__desc">Chicken, bacon, BBQ sauce, red onion, cheese, tomatoes.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$14.49</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Vegan -->
+        <div class="pizza-card" data-type="vegan">
+          <img src="./img/domashnyaya-gribnaya-picca-s-shampinonami-kusochek-piccy-800x445.jpg" alt="Mushroom Pizza" />
+          <h3 class="pizza-card__title">Mushroom</h3>
+          <p class="pizza-card__desc">Champignons, mozzarella, cream sauce, herbs, and garlic.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$11.99</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Spicy -->
+        <div class="pizza-card" data-type="spicy">
+          <img src="./img/272.320@2x.jpg" alt="Mexican" />
+          <h3 class="pizza-card__title">Mexican</h3>
+          <p class="pizza-card__desc">Hot peppers, beef, corn, beans, cheese, salsa sauce.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$14.29</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Cheese -->
+        <div class="pizza-card" data-type="cheese">
+          <img src="./img/unnamed.png" alt="Margherita" />
+          <h3 class="pizza-card__title">Margherita</h3>
+          <p class="pizza-card__desc">Mozzarella, tomatoes, basil, olive oil, signature sauce.</p>
+          <div class="pizza-card__footer">
+            <span class="pizza-card__price">$10.99</span>
+            <button class="btn btn--primary">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="about" id="about">
+    <div class="container about__container">
+      <h2 class="section-title">About Us</h2>
+      <p class="about__text">
+        “Fire Pizza” is a team of like-minded people who love pizza and want to share this passion with you. We bake with soul in a real wood-fired oven — for those who value taste, quality, and hot service.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features / Services -->
+  <section class="features" id="features">
+    <div class="container features__container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="features__grid">
+        <div class="feature">
+          <div class="feature__icon">
+            <!-- Lightning (fast delivery) -->
+            <svg width="40" height="40" fill="none" stroke="#a30622" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="18,4 5,24 20,24 16,36 33,15 19,15"/></svg>
+          </div>
+          <h3 class="feature__title">Lightning-fast Delivery</h3>
+          <p class="feature__desc">We deliver hot pizza in 30 minutes or less.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">
+            <!-- Fire (always hot pizza) -->
+            <svg width="40" height="40" fill="none" stroke="#a30622" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36c-8-5-9-15-3-22 0 7 5 7 7 2 2 4 7 11 0 20z"/></svg>
+          </div>
+          <h3 class="feature__title">Always Hot</h3>
+          <p class="feature__desc">Baked on fire, our pizza is always fresh and hot.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">
+            <!-- Leaf (fresh ingredients) -->
+            <svg width="40" height="40" fill="none" stroke="#a30622" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8C26 24 8 32 8 32s8-18 24-24z"/><path d="M16 24c2 2 6 4 8 0"/></svg>
+          </div>
+          <h3 class="feature__title">Fresh Ingredients</h3>
+          <p class="feature__desc">We use only the best and freshest products.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container testimonials__container">
+      <h2 class="section-title">Customer Reviews</h2>
+      <div class="testimonials__grid">
+        <div class="testimonial">
+          <img class="testimonial__photo" src="https://randomuser.me/api/portraits/women/43.jpg" alt="Jessica Miller">
+          <div>
+            <p class="testimonial__quote">The pizza is delicious and the delivery is super fast! My friends and I always order from here.</p>
+            <span class="testimonial__name">Jessica Miller</span>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img class="testimonial__photo" src="https://randomuser.me/api/portraits/men/27.jpg" alt="David Johnson">
+          <div>
+            <p class="testimonial__quote">Absolutely fire! Hot, juicy, and with a crispy crust. Thank you for the great quality!</p>
+            <span class="testimonial__name">David Johnson</span>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img class="testimonial__photo" src="https://randomuser.me/api/portraits/men/44.jpg" alt="Michael Brown">
+          <div>
+            <p class="testimonial__quote">The best pizza place in town! Always fresh and truly delicious.</p>
+            <span class="testimonial__name">Michael Brown</span>
+          </div>
+        </div>
+        <!-- 4th testimonial added -->
+        <div class="testimonial">
+          <img class="testimonial__photo" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Clark">
+          <div>
+            <p class="testimonial__quote">Pizza is always hot and fragrant, delivery is on time. Very satisfied with the service and the taste!</p>
+            <span class="testimonial__name">Emily Clark</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta" id="order">
+    <div class="container cta__container">
+      <h2 class="cta__title">Try Fire Pizza today!</h2>
+      <a href="tel:+12125550123" class="btn btn--primary cta__btn">Order by Phone</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__container">
+      <div class="footer__logo">
+        <span class="logo__icon">🍕</span>
+        <span class="logo__text">Fire Pizza</span>
+      </div>
+      <nav class="footer__nav">
+        <a href="#menu" class="footer__link">Menu</a>
+        <a href="#delivery" class="footer__link">Delivery</a>
+        <a href="#contacts" class="footer__link">Contacts</a>
+      </nav>
+      <div class="footer__info">
+        <a href="tel:+12125550123" class="footer__phone">+1 (212) 555-0123</a>
+        <div class="footer__socials">
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram" class="footer__social">
+            <svg width="24" height="24" fill="none" stroke="#a30622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <!-- VK -->
+          <a href="#" aria-label="VK" class="footer__social">
+            <svg width="24" height="24" fill="none" stroke="#a30622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c1.5 2.5 3.5 5 6 7s4.5 2.5 7 2"/><path d="M20 17v-3.5c0-1.5-1-2.5-2.5-2.5H6.5C5 11 4 12 4 13.5V17"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__copyright">
+        &copy; 2025 Fire Pizza. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
